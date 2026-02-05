@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ESTILO GENERAL --- */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 100%);
+            font-family: 'Dancing Script', cursive;
+            overflow: hidden;
+        }
+
+        /* --- CORAZÓN CENTRAL --- */
+        .contenedor-corazon {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            z-index: 10;
+        }
+
+        .contenedor-corazon:hover {
+            transform: scale(1.1);
+        }
+
+        .corazon-latiente {
+            position: relative;
+            width: 100px;
+            height: 90px;
+            animation: latido 1.2s infinite;
+            margin: 0 auto; /* Centrado */
+        }
+
+        .corazon-latiente::before,
+        .corazon-latiente::after {
+            content: "";
+            position: absolute;
+            left: 50px;
+            top: 0;
+            width: 50px;
+            height: 80px;
+            background: #d32f2f;
+            border-radius: 50px 50px 0 0;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+            box-shadow: 0 0 20px rgba(211, 47, 47, 0.6);
+        }
+
+        .corazon-latiente::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        .texto-ayuda {
+            margin-top: 30px;
+            color: #c62828;
+            font-size: 1.8rem;
+            animation: parpadeo 2s infinite;
+        }
+
+        /* --- VENTANAS (MODAL) --- */
+        .modal-fondo, .mensaje-exito-fondo {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(60, 0, 0, 0.7);
+            display: none; /* Oculto */
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .modal-contenido {
+            background: #fffaf0;
+            padding: 30px;
+            border-radius: 20px;
+            border: 4px solid #ef5350;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            transform: scale(0.8);
+            transition: transform 0.5s ease;
+            max-width: 90%;
+        }
+
+        .la-pregunta {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.2rem;
+            color: #d32f2f;
+            margin: 20px 0 30px 0;
+        }
+
+        .botones-respuesta {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        #btnSi {
+            background-color: #d32f2f;
+            color: white;
+            box-shadow: 0 5px 15px rgba(211, 47, 47, 0.4);
+        }
+        #btnSi:hover {
+            transform: scale(1.1);
+            background-color: #ff1744;
+        }
+
+        #btnNo {
+            background-color: #e0e0e0;
+            color: #666;
+            transition: all 0.2s ease;
+        }
+
+        /* --- PANTALLA FINAL --- */
+        .contenido-exito {
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+        .contenido-exito h1 { font-size: 3rem; margin-bottom: 10px; }
+        .contenido-exito p { font-size: 1.8rem; }
+        .lluvia-corazones { font-size: 3rem; margin-top: 20px; animation: latido 0.8s infinite alternate;}
+
+        /* Clases de utilidad JS */
+        .mostrar-flex {
+            display: flex !important;
+            opacity: 1 !important;
+        }
+        .mostrar-flex .modal-contenido {
+            transform: scale(1) !important;
+        }
+
+        /* Animaciones */
+        @keyframes latido {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+
+        @keyframes parpadeo {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor-corazon" id="corazonPrincipal">
+        <div class="corazon-latiente"></div>
+        <p class="texto-ayuda">Tócame...</p>
+    </div>
+
+    <div id="modalPregunta" class="modal-fondo">
+        <div class="modal-contenido">
+            <h2>Tengo una pregunta importante...</h2>
+            <p class="la-pregunta">¿Quieres ser mi San Valentín?</p>
+            
+            <div class="botones-respuesta">
+                <button id="btnSi">¡Sí, quiero! ❤️</button>
+                <button id="btnNo">No</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="mensajeExito" class="mensaje-exito-fondo">
+        <div class="contenido-exito">
+            <h1>¡Sabía que sí!</h1>
+            <p>Me haces muy feliz, te amo</p>
+            <div class="lluvia-corazones">❤️❤️❤️❤️❤️</div>
+        </div>
+    </div>
+
+    <script>
+        const corazon = document.getElementById('corazonPrincipal');
+        const modal = document.getElementById('modalPregunta');
+        const btnSi = document.getElementById('btnSi');
+        const btnNo = document.getElementById('btnNo');
+        const mensajeExito = document.getElementById('mensajeExito');
+
+        // 1. Abrir pregunta
+        corazon.addEventListener('click', function() {
+            modal.classList.add('mostrar-flex');
+        });
+
+        // 2. Decir que SÍ
+        btnSi.addEventListener('click', function() {
+            modal.classList.remove('mostrar-flex');
+            mensajeExito.classList.add('mostrar-flex');
+        });
+
+        // 3. Botón NO se escapa
+        function moverBoton() {
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth - 20);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight - 20);
+            
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        }
+
+        btnNo.addEventListener('mouseover', moverBoton); // PC
+        btnNo.addEventListener('touchstart', moverBoton); // Celular
+        
+        btnNo.addEventListener('click', function() {
+            alert("¡Epa! Ese botón está prohibido 🥺 Intenta con el otro ❤️");
+        });
+    </script>
+</body>
+</html>
